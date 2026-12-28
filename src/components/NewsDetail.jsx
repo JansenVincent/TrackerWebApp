@@ -32,35 +32,35 @@ export default function NewsDetail({ item, bookmarked, onClose, onToggleBookmark
   return (
     <div className="fixed inset-0 z-40 flex justify-end bg-ink/30 backdrop-blur-[2px]" onClick={onClose}>
       <article
-        className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-card shadow-2xl"
+        className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-card pt-[env(safe-area-inset-top)] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {item.image ? (
-          <img src={item.image} alt="" className="h-52 w-full object-cover" />
+          <img src={item.image} alt="" className="h-40 w-full object-cover sm:h-52" />
         ) : (
-          <div className="h-28 bg-gradient-to-r from-accent/20 via-mint/15 to-bookmark/20" />
+          <div className="h-20 bg-gradient-to-r from-accent/20 via-mint/15 to-bookmark/20 sm:h-28" />
         )}
 
-        <div className="flex items-start justify-between gap-4 px-6 pt-5">
-          <div>
+        <div className="flex items-start justify-between gap-3 px-4 pt-4 sm:gap-4 sm:px-6 sm:pt-5">
+          <div className="min-w-0">
             <p className="text-xs uppercase tracking-[0.18em] text-muted">{item.source}</p>
-            <h2 className="mt-2 font-display text-3xl leading-tight">{item.title}</h2>
+            <h2 className="mt-2 font-display text-2xl leading-tight sm:text-3xl">{item.title}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-line px-3 py-1 text-sm hover:bg-paper"
+            className="shrink-0 rounded-full border border-line px-3 py-1.5 text-sm hover:bg-paper"
           >
             Tutup
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2 px-6 text-xs">
+        <div className="mt-4 flex flex-wrap gap-2 px-4 text-xs sm:px-6">
           <span className="rounded-full bg-paper px-3 py-1">{formatDateTime(item.publishedAt)}</span>
           <span className="rounded-full bg-paper px-3 py-1">{categoryLabel(item.category)}</span>
         </div>
 
-        <div className="mt-6 space-y-4 px-6 pb-8 text-[15px] leading-7 text-ink/90">
+        <div className="mt-6 space-y-4 px-4 pb-8 text-[15px] leading-7 text-ink/90 sm:px-6">
           <p>{item.content || item.summary}</p>
           {item.url ? (
             <a
@@ -76,7 +76,7 @@ export default function NewsDetail({ item, bookmarked, onClose, onToggleBookmark
           )}
         </div>
 
-        <div className="mt-auto border-t border-line px-6 py-4">
+        <div className="mt-auto border-t border-line px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
           <button
             type="button"
             onClick={() => onToggleBookmark(item)}

@@ -47,8 +47,8 @@ export default function HomePage({ isBookmarked, onToggleBookmark }) {
     : '—'
 
   return (
-    <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[300px_1fr]">
-      <aside className="space-y-4">
+    <main className="mx-auto grid max-w-7xl gap-4 px-3 py-4 sm:gap-6 sm:px-4 sm:py-6 lg:grid-cols-[300px_1fr]">
+      <aside className="order-2 min-w-0 space-y-4 lg:order-1">
         <YearCalendar selectedDate={selectedDate} onSelectDate={handleSelectDate} />
         <section className="rounded-3xl border border-line bg-card p-4">
           <p className="text-xs uppercase tracking-[0.18em] text-muted">Sumber aktif</p>
@@ -62,14 +62,16 @@ export default function HomePage({ isBookmarked, onToggleBookmark }) {
         </section>
       </aside>
 
-      <section className="space-y-4">
-        <div className="rounded-3xl border border-line bg-card p-5 shadow-[0_20px_50px_-32px_rgba(18,20,23,0.45)]">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
+      <section className="order-1 min-w-0 space-y-4 lg:order-2">
+        <div className="rounded-3xl border border-line bg-card p-4 shadow-[0_20px_50px_-32px_rgba(18,20,23,0.45)] sm:p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+            <div className="min-w-0">
               <p className="text-xs uppercase tracking-[0.18em] text-muted">
                 {selectedDate === todayKey() ? 'Berita hari ini' : 'Arsip berita'}
               </p>
-              <h1 className="mt-1 font-display text-3xl md:text-4xl">{formatLongDate(selectedDate)}</h1>
+              <h1 className="mt-1 font-display text-2xl leading-tight sm:text-3xl md:text-4xl">
+                {formatLongDate(selectedDate)}
+              </h1>
               <p className="mt-2 text-sm text-muted">
                 {filteredItems.length} berita ditampilkan · pembaruan terakhir {updatedLabel}
                 {selectedDate === todayKey() ? ' · refresh otomatis tiap 3 menit' : ''}
@@ -78,7 +80,7 @@ export default function HomePage({ isBookmarked, onToggleBookmark }) {
             <button
               type="button"
               onClick={reload}
-              className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-card hover:bg-accent"
+              className="w-full rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-card hover:bg-accent sm:w-auto sm:py-2"
             >
               Muat ulang
             </button>
@@ -89,17 +91,17 @@ export default function HomePage({ isBookmarked, onToggleBookmark }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Cari judul, sumber, atau topik…"
-              className="w-full rounded-2xl border border-line bg-paper px-4 py-2.5 text-sm outline-none focus:border-accent"
+              className="w-full min-w-0 rounded-2xl border border-line bg-paper px-4 py-2.5 text-sm outline-none focus:border-accent"
             />
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {CATEGORIES.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setCategory(item.id)}
-                className={`rounded-full px-3 py-1 text-xs ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs sm:py-1 ${
                   category === item.id ? 'bg-accent text-white' : 'bg-paper text-muted hover:text-ink'
                 }`}
               >

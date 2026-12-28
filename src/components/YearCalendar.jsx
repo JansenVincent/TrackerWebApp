@@ -100,7 +100,7 @@ export default function YearCalendar({ selectedDate, onSelectDate }) {
   }
 
   return (
-    <section className="rounded-3xl border border-line bg-card p-4 shadow-[0_20px_50px_-32px_rgba(18,20,23,0.45)]">
+    <section className="min-w-0 rounded-3xl border border-line bg-card p-4 shadow-[0_20px_50px_-32px_rgba(18,20,23,0.45)]">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.18em] text-muted">Kalender 1 tahun</p>
@@ -115,7 +115,7 @@ export default function YearCalendar({ selectedDate, onSelectDate }) {
         </button>
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-4 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
         {monthOptions.map((option) => {
           const active = option.year === visibleYear && option.monthIndex === visibleMonth
           return (
@@ -174,7 +174,7 @@ export default function YearCalendar({ selectedDate, onSelectDate }) {
               type="button"
               disabled={!selectable}
               onClick={() => onSelectDate(dateKey)}
-              className={`h-9 rounded-xl text-sm transition ${
+              className={`h-10 rounded-xl text-sm transition sm:h-9 ${
                 isSelected
                   ? 'bg-accent text-white'
                   : isToday

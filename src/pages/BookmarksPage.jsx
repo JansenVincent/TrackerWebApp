@@ -14,12 +14,12 @@ export default function BookmarksPage({ bookmarks, isBookmarked, onToggleBookmar
   const [selectedNews, setSelectedNews] = useState(null)
 
   return (
-    <main className="mx-auto max-w-7xl space-y-4 px-4 py-6">
-      <section className="rounded-3xl border border-line bg-card p-5">
+    <main className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-4 sm:py-6">
+      <section className="rounded-3xl border border-line bg-card p-4 sm:p-5">
         <p className="text-xs uppercase tracking-[0.18em] text-muted">Koleksi pribadi</p>
-        <h1 className="mt-1 font-display text-4xl">Bookmark</h1>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl">Bookmark</h1>
         <p className="mt-2 text-sm text-muted">
-          {bookmarks.length} berita penting tersimpan di perangkat ini. Klik baris untuk membaca detail.
+          {bookmarks.length} berita penting tersimpan di perangkat ini. Klik berita untuk membaca detail.
         </p>
       </section>
 
