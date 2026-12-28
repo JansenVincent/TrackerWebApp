@@ -301,7 +301,7 @@ function dedupeNews(items) {
  */
 function readCache(dateKey) {
   try {
-    const raw = sessionStorage.getItem(`trackeronline.news.${CACHE_VERSION}.${dateKey}`)
+    const raw = sessionStorage.getItem(`technews.news.${CACHE_VERSION}.${dateKey}`)
     if (!raw) return null
     const parsed = JSON.parse(raw)
     if (Date.now() - parsed.fetchedAt > CACHE_TTL_MS) return null
@@ -318,7 +318,7 @@ function readCache(dateKey) {
  */
 function writeCache(dateKey, payload) {
   try {
-    sessionStorage.setItem(`trackeronline.news.${CACHE_VERSION}.${dateKey}`, JSON.stringify(payload))
+    sessionStorage.setItem(`technews.news.${CACHE_VERSION}.${dateKey}`, JSON.stringify(payload))
   } catch {
     // Ignore quota errors; live fetching still works.
   }

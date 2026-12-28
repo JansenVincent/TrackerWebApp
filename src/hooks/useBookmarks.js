@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-const STORAGE_KEY = 'trackeronline.bookmarks'
+const STORAGE_KEY = 'technews.bookmarks'
 
 /**
  * Read bookmarked news items from localStorage.

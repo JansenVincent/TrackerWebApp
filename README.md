@@ -1,4 +1,4 @@
-# TrackerOnline
+# TechNews
 
 Website React + Tailwind CSS untuk memantau perkembangan teknologi aplikasi mobile Apple / iOS secara real-time.
 

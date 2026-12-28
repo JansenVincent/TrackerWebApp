@@ -24,8 +24,8 @@ export default function AppHeader({ bookmarkCount }) {
             <span className="text-lg">◎</span>
           </div>
           <div>
-            <p className="font-display text-xl leading-none tracking-tight">TrackerOnline</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">Radar teknologi Apple</p>
+            <p className="font-display text-xl leading-none tracking-tight">TechNews</p>
+            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">Informasi teknologi Apple</p>
           </div>
         </div>
 

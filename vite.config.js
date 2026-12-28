@@ -10,7 +10,7 @@ function withFeedHeaders(proxy) {
   proxy.on('proxyReq', (proxyReq) => {
     proxyReq.setHeader(
       'User-Agent',
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 TrackerOnline/1.0',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 TechNews/1.0',
     )
     proxyReq.setHeader('Accept', 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*')
   })
