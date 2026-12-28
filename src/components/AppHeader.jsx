@@ -20,9 +20,11 @@ export default function AppHeader({ bookmarkCount }) {
     <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
         <div className="flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-mint shadow-sm">
-            <span className="text-lg">◎</span>
-          </div>
+          <img
+            src="/logo.png"
+            alt=""
+            className="h-12 w-12 rounded-2xl border border-line bg-white object-contain shadow-sm"
+          />
           <div>
             <p className="font-display text-xl leading-none tracking-tight">TechNews</p>
             <p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">Informasi teknologi Apple</p>
